@@ -44,7 +44,7 @@
   nav.scrolled{background:rgba(247,249,250,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:14px 44px}
   .logo{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:-.01em;text-decoration:none}
   .logo i{font-style:normal;color:var(--green)}
-  .nav-links{display:flex;gap:34px;font-size:14.5px;font-weight:500}
+  .nav-links{display:flex;gap:27px;font-size:14.5px;font-weight:500}
   .nav-links a{text-decoration:none;color:var(--body);transition:color .2s}
   .nav-links a:hover{color:var(--ink)}
   .nav-cta{font-size:14px;font-weight:650;text-decoration:none;background:var(--ink);color:#fff;padding:11px 22px;border-radius:99px;transition:background .2s,transform .2s}
@@ -134,6 +134,10 @@
   .checks li b{color:var(--ink);font-weight:600}
   .checks .tick{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(0,217,122,.14);display:grid;place-items:center;margin-top:2px}
   .checks .tick::after{content:"";width:9px;height:5px;border-left:2px solid var(--green-deep);border-bottom:2px solid var(--green-deep);transform:rotate(-45deg) translateY(-1px)}
+  .dark .checks li{border-bottom-color:rgba(255,255,255,.1);color:var(--dark-text)}
+  .dark .checks li b{color:#fff}
+  .dark .checks .tick{background:rgba(0,217,122,.2)}
+  .dark .checks .tick::after{border-left-color:var(--green);border-bottom-color:var(--green)}
 
   .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
   .svc figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 16px 20px;text-align:center;
@@ -146,7 +150,8 @@
   @media(max-width:980px){.proc{grid-template-columns:1fr}}
   .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 20px}
   .step .n{font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--green-deep)}
-  .step h3{font-size:15.5px;font-weight:650;line-height:1.35;margin:8px 0 18px;min-height:2.7em}
+  /* the cards stay white on the dark section, so the heading must not inherit its light text */
+  .step h3{color:var(--ink);font-size:15.5px;font-weight:650;line-height:1.35;margin:8px 0 18px;min-height:2.7em}
   .step svg{width:100%;height:auto}
   .step svg .s{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .step svg .g{stroke:var(--green)} .step svg .gf{fill:var(--green)}
@@ -197,10 +202,11 @@
   <a class="logo" href="#top">ZIRANO<i>.</i></a>
   <div class="nav-links">
     <a href="#technologie">Technologie</a>
-    <a href="#hardware">Hardware</a>
-    <a href="#standortnetz">Standortnetz</a>
+    <a href="#mehrwert">Mehrwert</a>
     <a href="#leistungen">Leistungen</a>
-    <a href="#ablauf">Projektablauf</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#standortnetz">Standortnetz</a>
+    <a href="#hardware">Hardware</a>
   </div>
   <a class="nav-cta" href="#kontakt">Beratung anfragen</a>
 </nav>
@@ -284,37 +290,78 @@
   </div>
 </section>
 
-<section class="dark" id="hardware">
+<section class="dark" id="mehrwert">
   <div class="wrap">
     <div class="secnum">03</div>
-    <p class="overline rv">Die Hardware</p>
-    <h2 class="rv" style="--d:.06s">Premium-Ladesäulen, die Ihren Standort aufwerten.</h2>
-    <p class="lead rv" style="--d:.12s">Mattgraphit, gebürstetes Aluminium, 32-Zoll-Display mit klarer Nutzerführung — Hardware, die zu hochwertigen Handels- und Immobilienmarken passt.</p>
+    <p class="overline rv">Der Mehrwert</p>
+    <h2 class="rv" style="--d:.06s">Ladeinfrastruktur, die sich für Ihren Standort rechnet.</h2>
+    <p class="lead rv" style="--d:.12s">Längere Verweildauer, neue Erlöse, bessere Standort-Attraktivität — und ein sichtbares Zeichen für zukunftsfähige Immobilien.</p>
     <div class="grid2">
-      <div class="specwrap persp rv">
-        <video class="media p3d" autoplay muted loop playsinline poster="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/024249a8-ca33-4092-929d-e99d2935fd61.jpg">
-          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/8c6fe074-4d2a-420b-addc-4ed4a22eff6b.webm" type="video/webm">
-          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/359a9cb0-90e0-456d-99e2-4bc493ea1bdc.mp4" type="video/mp4">
-        </video>
-        <div class="spec" style="top:8%;right:-2%"><i>●</i>32&#8243; Touch-Display</div>
-        <div class="spec" style="top:48%;left:-4%"><i>●</i>80 kW DC · CCS2</div>
-        <div class="spec" style="bottom:10%;right:6%"><i>●</i>Ad-hoc, RFID &amp; App</div>
-      </div>
       <div>
-        <div class="grid3" style="grid-template-columns:1fr 1fr;gap:18px">
-          <div class="card tilt rv"><div class="big">80 kW</div><p>DC-Leistung pro Ladepunkt, dynamisch verteilt über das Lastmanagement.</p></div>
-          <div class="card tilt rv" style="--d:.08s"><div class="big">24/7</div><p>Fernüberwachung, Fernwartung und Störungsmanagement im ZIRANO Betrieb.</p></div>
-          <div class="card tilt rv" style="--d:.16s"><div class="big">OCPP</div><p>Offene Standards für Abrechnung, Roaming und Backend-Anbindung.</p></div>
-          <div class="card tilt rv" style="--d:.24s"><div class="big">ISO 15118</div><p>Bereit für Plug &amp; Charge und kommende Fahrzeuggenerationen.</p></div>
-        </div>
+        <ul class="checks rv">
+          <li><span class="tick"></span><span><b>Frequenz &amp; Verweildauer:</b> Ladekunden bleiben länger und kaufen mehr.</span></li>
+          <li><span class="tick"></span><span><b>Neue Erlösquelle:</b> Beteiligungsmodelle ohne eigenes Investment möglich.</span></li>
+          <li><span class="tick"></span><span><b>ESG &amp; Reporting:</b> messbarer Beitrag zur Nachhaltigkeitsstrategie.</span></li>
+          <li><span class="tick"></span><span><b>Wertsteigerung:</b> Ladeinfrastruktur wird zum Standard-Kriterium für Mieter und Investoren.</span></li>
+        </ul>
+        <a class="btn btn-primary rv" href="#kontakt">Potenzial berechnen lassen <span class="arr">→</span></a>
       </div>
+      <div class="persp rv" style="--d:.1s">
+        <video class="media p3d p3d-r" autoplay muted loop playsinline poster="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/0e418895-dd7a-4f2d-aae3-940db73c9da4.jpg">
+          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/afb760de-464b-424b-8a36-6f7747581ae2.webm" type="video/webm">
+          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/5e51e501-c0d8-45de-a9d9-b86d402ed0b3.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="secnum">04</div>
+    <p class="overline rv">Full-Service</p>
+    <h2 class="rv" style="--d:.06s">Ein Partner. Alle Leistungen. Null Aufwand für Sie.</h2>
+    <p class="lead rv" style="--d:.12s">ZIRANO übernimmt die komplette Wertschöpfung — von der Portfolioanalyse über Finanzierung und Bau bis zu Betrieb, Abrechnung und Monitoring.</p>
+    <div class="svc">
+      <figure class="rv"><img src="icons/planung.svg" alt=""><figcaption>Planung</figcaption></figure>
+      <figure class="rv" style="--d:.04s"><img src="icons/finanzierung.svg" alt=""><figcaption>Finanzierung</figcaption></figure>
+      <figure class="rv" style="--d:.08s"><img src="icons/bau.svg" alt=""><figcaption>Bau</figcaption></figure>
+      <figure class="rv" style="--d:.12s"><img src="icons/betrieb.svg" alt=""><figcaption>Betrieb</figcaption></figure>
+      <figure class="rv" style="--d:.16s"><img src="icons/batteriespeicher.svg" alt=""><figcaption>Batteriespeicher</figcaption></figure>
+      <figure class="rv" style="--d:.2s"><img src="icons/energiemanagement.svg" alt=""><figcaption>Energiemanagement</figcaption></figure>
+      <figure class="rv" style="--d:.24s"><img src="icons/monitoring.svg" alt=""><figcaption>Monitoring</figcaption></figure>
+      <figure class="rv" style="--d:.28s"><img src="icons/rollout.svg" alt=""><figcaption>Roll-out</figcaption></figure>
+      <figure class="rv" style="--d:.32s"><img src="icons/handelsstandorte.svg" alt=""><figcaption>Handelsstandorte</figcaption></figure>
+      <figure class="rv" style="--d:.36s"><img src="icons/gewerbeimmobilien.svg" alt=""><figcaption>Gewerbeimmobilien</figcaption></figure>
+      <figure class="rv" style="--d:.4s"><img src="icons/flottenladen.svg" alt=""><figcaption>Flottenladen</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="ablauf">
+  <div class="wrap">
+    <div class="secnum">05</div>
+    <p class="overline rv">Projektablauf</p>
+    <h2 class="rv" style="--d:.06s">In fünf Schritten zum Standortnetz.</h2>
+    <p class="lead rv" style="--d:.12s">Klar strukturiert, transparent und mit messbaren Meilensteinen — vom ersten Portfolio-Screening bis zum skalierten Roll-out.</p>
+    <div class="proc">
+      <article class="step rv"><div class="n">SCHRITT 1</div><h3>Standortportfolio analysieren</h3>
+        <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="14" width="92" height="62" rx="3" class="s"/><path d="M26 30h18M26 44h18M26 58h18M56 30h18M56 44h18M86 30h8M86 44h8" class="s" opacity=".35"/><line x1="18" y1="20" x2="102" y2="20" class="s g an-scan" stroke-width="2"/><circle cx="65" cy="44" r="3" class="gf an-led"/></svg></article>
+      <article class="step rv" style="--d:.08s"><div class="n">SCHRITT 2</div><h3>Pilotstandorte auswählen</h3>
+        <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 72l24-10 24 10 24-10 20 8" class="s" opacity=".35"/><g class="an-pin"><path d="M32 58c-5-6-8-10-8-14a8 8 0 0 1 16 0c0 4-3 8-8 14z" class="s g"/><circle cx="32" cy="44" r="2.5" class="gf"/></g><g class="an-pin d2"><path d="M62 52c-5-6-8-10-8-14a8 8 0 0 1 16 0c0 4-3 8-8 14z" class="s g"/><circle cx="62" cy="38" r="2.5" class="gf"/></g><g class="an-pin d3"><path d="M92 60c-5-6-8-10-8-14a8 8 0 0 1 16 0c0 4-3 8-8 14z" class="s g"/><circle cx="92" cy="46" r="2.5" class="gf"/></g></svg></article>
+      <article class="step rv" style="--d:.16s"><div class="n">SCHRITT 3</div><h3>Infrastrukturkonzept entwickeln</h3>
+        <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M18 30h16v26H18zM52 24h16v32H52zM86 30h16v26H86z" class="s"/><path d="M34 43h18M68 43h18" class="s g an-draw" stroke-width="2"/><path d="M26 38v10M60 32v8M60 44v6M94 38v10" class="s" opacity=".4"/><path d="M18 68h84" class="s" opacity=".3"/></svg></article>
+      <article class="step rv" style="--d:.24s"><div class="n">SCHRITT 4</div><h3>Pilotprojekt realisieren</h3>
+        <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M30 74h60" class="s"/><path d="M44 74v-4h32v4" class="s"/><g class="an-build"><rect x="50" y="18" width="20" height="50" rx="2" class="s"/><rect x="55" y="24" width="10" height="16" rx="1" class="s" opacity=".5"/><circle cx="60" cy="54" r="3" class="gf an-led"/></g></svg></article>
+      <article class="step rv" style="--d:.32s"><div class="n">SCHRITT 5</div><h3>Roll-out skalieren</h3>
+        <svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="4" fill="#101418"/><line x1="60" y1="45" x2="30" y2="24" class="s g an-node" opacity=".5"/><circle cx="30" cy="24" r="3.5" class="gf an-node"/><line x1="60" y1="45" x2="92" y2="22" class="s g an-node d2" opacity=".5"/><circle cx="92" cy="22" r="3.5" class="gf an-node d2"/><line x1="60" y1="45" x2="100" y2="56" class="s g an-node d3" opacity=".5"/><circle cx="100" cy="56" r="3.5" class="gf an-node d3"/><line x1="60" y1="45" x2="66" y2="76" class="s g an-node d4" opacity=".5"/><circle cx="66" cy="76" r="3.5" class="gf an-node d4"/><line x1="60" y1="45" x2="22" y2="62" class="s g an-node d5" opacity=".5"/><circle cx="22" cy="62" r="3.5" class="gf an-node d5"/></svg></article>
     </div>
   </div>
 </section>
 
 <section id="standortnetz">
   <div class="wrap">
-    <div class="secnum">04</div>
+    <div class="secnum">06</div>
     <p class="overline rv">Das Standortnetz</p>
     <h2 class="rv" style="--d:.06s">Eine Lösung für Ihr gesamtes <span class="grad">Standortportfolio.</span></h2>
     <p class="lead rv" style="--d:.12s">Vom Pilotstandort zum flächendeckenden Roll-out: standardisierte Systeme, zentrales Monitoring und planbarer Betrieb — national und international.</p>
@@ -345,70 +392,30 @@
   </div>
 </section>
 
-<section class="dark" id="leistungen">
+<section class="dark" id="hardware">
   <div class="wrap">
-    <div class="secnum">05</div>
-    <p class="overline rv">Full-Service</p>
-    <h2 class="rv" style="--d:.06s">Ein Partner. Alle Leistungen. Null Aufwand für Sie.</h2>
-    <p class="lead rv" style="--d:.12s">ZIRANO übernimmt die komplette Wertschöpfung — von der Portfolioanalyse über Finanzierung und Bau bis zu Betrieb, Abrechnung und Monitoring.</p>
-    <div class="svc">
-      <figure class="rv"><img src="icons/planung.svg" alt=""><figcaption>Planung</figcaption></figure>
-      <figure class="rv" style="--d:.04s"><img src="icons/finanzierung.svg" alt=""><figcaption>Finanzierung</figcaption></figure>
-      <figure class="rv" style="--d:.08s"><img src="icons/bau.svg" alt=""><figcaption>Bau</figcaption></figure>
-      <figure class="rv" style="--d:.12s"><img src="icons/betrieb.svg" alt=""><figcaption>Betrieb</figcaption></figure>
-      <figure class="rv" style="--d:.16s"><img src="icons/batteriespeicher.svg" alt=""><figcaption>Batteriespeicher</figcaption></figure>
-      <figure class="rv" style="--d:.2s"><img src="icons/energiemanagement.svg" alt=""><figcaption>Energiemanagement</figcaption></figure>
-      <figure class="rv" style="--d:.24s"><img src="icons/monitoring.svg" alt=""><figcaption>Monitoring</figcaption></figure>
-      <figure class="rv" style="--d:.28s"><img src="icons/rollout.svg" alt=""><figcaption>Roll-out</figcaption></figure>
-      <figure class="rv" style="--d:.32s"><img src="icons/handelsstandorte.svg" alt=""><figcaption>Handelsstandorte</figcaption></figure>
-      <figure class="rv" style="--d:.36s"><img src="icons/gewerbeimmobilien.svg" alt=""><figcaption>Gewerbeimmobilien</figcaption></figure>
-      <figure class="rv" style="--d:.4s"><img src="icons/flottenladen.svg" alt=""><figcaption>Flottenladen</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="secnum">06</div>
-    <p class="overline rv">Der Mehrwert</p>
-    <h2 class="rv" style="--d:.06s">Ladeinfrastruktur, die sich für Ihren Standort rechnet.</h2>
-    <p class="lead rv" style="--d:.12s">Längere Verweildauer, neue Erlöse, bessere Standort-Attraktivität — und ein sichtbares Zeichen für zukunftsfähige Immobilien.</p>
+    <div class="secnum">07</div>
+    <p class="overline rv">Die Hardware</p>
+    <h2 class="rv" style="--d:.06s">Premium-Ladesäulen, die Ihren Standort aufwerten.</h2>
+    <p class="lead rv" style="--d:.12s">Mattgraphit, gebürstetes Aluminium, 32-Zoll-Display mit klarer Nutzerführung — Hardware, die zu hochwertigen Handels- und Immobilienmarken passt.</p>
     <div class="grid2">
-      <div>
-        <ul class="checks rv">
-          <li><span class="tick"></span><span><b>Frequenz &amp; Verweildauer:</b> Ladekunden bleiben länger und kaufen mehr.</span></li>
-          <li><span class="tick"></span><span><b>Neue Erlösquelle:</b> Beteiligungsmodelle ohne eigenes Investment möglich.</span></li>
-          <li><span class="tick"></span><span><b>ESG &amp; Reporting:</b> messbarer Beitrag zur Nachhaltigkeitsstrategie.</span></li>
-          <li><span class="tick"></span><span><b>Wertsteigerung:</b> Ladeinfrastruktur wird zum Standard-Kriterium für Mieter und Investoren.</span></li>
-        </ul>
-        <a class="btn btn-primary rv" href="#kontakt">Potenzial berechnen lassen <span class="arr">→</span></a>
-      </div>
-      <div class="persp rv" style="--d:.1s">
-        <video class="media p3d p3d-r" autoplay muted loop playsinline poster="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/0e418895-dd7a-4f2d-aae3-940db73c9da4.jpg">
-          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/afb760de-464b-424b-8a36-6f7747581ae2.webm" type="video/webm">
-          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/5e51e501-c0d8-45de-a9d9-b86d402ed0b3.mp4" type="video/mp4">
+      <div class="specwrap persp rv">
+        <video class="media p3d" autoplay muted loop playsinline poster="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/024249a8-ca33-4092-929d-e99d2935fd61.jpg">
+          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/8c6fe074-4d2a-420b-addc-4ed4a22eff6b.webm" type="video/webm">
+          <source src="https://assets-persist.lovart.ai/img/25e2cc8628d1404594161d12c26b83c9/359a9cb0-90e0-456d-99e2-4bc493ea1bdc.mp4" type="video/mp4">
         </video>
+        <div class="spec" style="top:8%;right:-2%"><i>●</i>32&#8243; Touch-Display</div>
+        <div class="spec" style="top:48%;left:-4%"><i>●</i>80 kW DC · CCS2</div>
+        <div class="spec" style="bottom:10%;right:6%"><i>●</i>Ad-hoc, RFID &amp; App</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="ablauf" style="padding-top:0">
-  <div class="wrap">
-    <p class="overline rv">Projektablauf</p>
-    <h2 class="rv" style="--d:.06s">In fünf Schritten zum Standortnetz.</h2>
-    <p class="lead rv" style="--d:.12s">Klar strukturiert, transparent und mit messbaren Meilensteinen — vom ersten Portfolio-Screening bis zum skalierten Roll-out.</p>
-    <div class="proc">
-      <article class="step rv"><div class="n">SCHRITT 1</div><h3>Standortportfolio analysieren</h3>
-        <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="14" width="92" height="62" rx="3" class="s"/><path d="M26 30h18M26 44h18M26 58h18M56 30h18M56 44h18M86 30h8M86 44h8" class="s" opacity=".35"/><line x1="18" y1="20" x2="102" y2="20" class="s g an-scan" stroke-width="2"/><circle cx="65" cy="44" r="3" class="gf an-led"/></svg></article>
-      <article class="step rv" style="--d:.08s"><div class="n">SCHRITT 2</div><h3>Pilotstandorte auswählen</h3>
-        <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 72l24-10 24 10 24-10 20 8" class="s" opacity=".35"/><g class="an-pin"><path d="M32 58c-5-6-8-10-8-14a8 8 0 0 1 16 0c0 4-3 8-8 14z" class="s g"/><circle cx="32" cy="44" r="2.5" class="gf"/></g><g class="an-pin d2"><path d="M62 52c-5-6-8-10-8-14a8 8 0 0 1 16 0c0 4-3 8-8 14z" class="s g"/><circle cx="62" cy="38" r="2.5" class="gf"/></g><g class="an-pin d3"><path d="M92 60c-5-6-8-10-8-14a8 8 0 0 1 16 0c0 4-3 8-8 14z" class="s g"/><circle cx="92" cy="46" r="2.5" class="gf"/></g></svg></article>
-      <article class="step rv" style="--d:.16s"><div class="n">SCHRITT 3</div><h3>Infrastrukturkonzept entwickeln</h3>
-        <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M18 30h16v26H18zM52 24h16v32H52zM86 30h16v26H86z" class="s"/><path d="M34 43h18M68 43h18" class="s g an-draw" stroke-width="2"/><path d="M26 38v10M60 32v8M60 44v6M94 38v10" class="s" opacity=".4"/><path d="M18 68h84" class="s" opacity=".3"/></svg></article>
-      <article class="step rv" style="--d:.24s"><div class="n">SCHRITT 4</div><h3>Pilotprojekt realisieren</h3>
-        <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M30 74h60" class="s"/><path d="M44 74v-4h32v4" class="s"/><g class="an-build"><rect x="50" y="18" width="20" height="50" rx="2" class="s"/><rect x="55" y="24" width="10" height="16" rx="1" class="s" opacity=".5"/><circle cx="60" cy="54" r="3" class="gf an-led"/></g></svg></article>
-      <article class="step rv" style="--d:.32s"><div class="n">SCHRITT 5</div><h3>Roll-out skalieren</h3>
-        <svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="4" fill="#101418"/><line x1="60" y1="45" x2="30" y2="24" class="s g an-node" opacity=".5"/><circle cx="30" cy="24" r="3.5" class="gf an-node"/><line x1="60" y1="45" x2="92" y2="22" class="s g an-node d2" opacity=".5"/><circle cx="92" cy="22" r="3.5" class="gf an-node d2"/><line x1="60" y1="45" x2="100" y2="56" class="s g an-node d3" opacity=".5"/><circle cx="100" cy="56" r="3.5" class="gf an-node d3"/><line x1="60" y1="45" x2="66" y2="76" class="s g an-node d4" opacity=".5"/><circle cx="66" cy="76" r="3.5" class="gf an-node d4"/><line x1="60" y1="45" x2="22" y2="62" class="s g an-node d5" opacity=".5"/><circle cx="22" cy="62" r="3.5" class="gf an-node d5"/></svg></article>
+      <div>
+        <div class="grid3" style="grid-template-columns:1fr 1fr;gap:18px">
+          <div class="card tilt rv"><div class="big">80 kW</div><p>DC-Leistung pro Ladepunkt, dynamisch verteilt über das Lastmanagement.</p></div>
+          <div class="card tilt rv" style="--d:.08s"><div class="big">24/7</div><p>Fernüberwachung, Fernwartung und Störungsmanagement im ZIRANO Betrieb.</p></div>
+          <div class="card tilt rv" style="--d:.16s"><div class="big">OCPP</div><p>Offene Standards für Abrechnung, Roaming und Backend-Anbindung.</p></div>
+          <div class="card tilt rv" style="--d:.24s"><div class="big">ISO 15118</div><p>Bereit für Plug &amp; Charge und kommende Fahrzeuggenerationen.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
