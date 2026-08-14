@@ -69,12 +69,22 @@
   .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(16,20,24,.25)}
   .btn-ghost:hover{border-color:var(--ink)}
   .btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
-  .stats{position:absolute;z-index:3;left:0;right:0;bottom:0;background:rgba(12,15,18,.86);backdrop-filter:blur(12px)}
-  .stats-in{max-width:1320px;margin:0 auto;padding:26px 44px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-  .stat b{display:block;font-family:var(--disp);font-size:clamp(24px,2.4vw,36px);font-weight:700;color:#fff;letter-spacing:-.02em}
-  .stat b em{font-style:normal;color:var(--green);font-size:.62em;margin-left:2px}
-  .stat span{font-size:13px;color:#8792A0;letter-spacing:.02em}
-  @media(max-width:880px){.stats-in{grid-template-columns:repeat(2,1fr);padding:20px 24px;gap:16px}}
+  .stats{position:absolute;z-index:3;left:0;right:0;bottom:0;background:rgba(12,15,18,.88);backdrop-filter:blur(14px);
+    border-top:1px solid rgba(255,255,255,.09)}
+  .stats-in{max-width:1320px;margin:0 auto;padding:30px 44px;display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:2px 34px;border-left:1px solid rgba(255,255,255,.1)}
+  .stat:first-child{border-left:0;padding-left:0}
+  /* value line: number and unit share one baseline; the label uses its own class so it
+     can never be matched by the value's inner span */
+  .stat b{display:flex;align-items:baseline;font-family:var(--disp);font-size:clamp(26px,2.5vw,38px);
+    font-weight:700;color:#fff;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .stat b em{font-style:normal;font-weight:600;color:var(--green);font-size:.46em;letter-spacing:0;margin-left:6px}
+  .stat .lbl{display:block;margin-top:11px;font-size:13px;color:#8792A0;letter-spacing:.02em;line-height:1.35}
+  @media(max-width:880px){
+    .stats-in{grid-template-columns:repeat(2,1fr);padding:22px 24px;row-gap:22px}
+    .stat{padding:0 18px}
+    .stat:nth-child(odd){border-left:0;padding-left:0}
+  }
 
   .mq{overflow:hidden;border-bottom:1px solid var(--line);background:var(--card);padding:20px 0}
   .mq-track{display:flex;gap:64px;width:max-content;animation:mq 36s linear infinite;white-space:nowrap}
@@ -212,10 +222,10 @@
   </div>
   <div class="stats">
     <div class="stats-in">
-      <div class="stat rv"><b><span data-count="160">0</span><em>kW</em></b><span>Ladeleistung je Standort</span></div>
-      <div class="stat rv" style="--d:.08s"><b><span data-count="260">0</span><em>kWh</em></b><span>Integrierter Batteriespeicher</span></div>
-      <div class="stat rv" style="--d:.16s"><b>2×<span data-count="80">0</span><em>kW</em></b><span>DC-Ladepunkte pro System</span></div>
-      <div class="stat rv" style="--d:.24s"><b><span data-count="100">0</span><em>%</em></b><span>Full-Service aus einer Hand</span></div>
+      <div class="stat rv"><b><span data-count="160">0</span><em>kW</em></b><span class="lbl">Ladeleistung je Standort</span></div>
+      <div class="stat rv" style="--d:.08s"><b><span data-count="260">0</span><em>kWh</em></b><span class="lbl">Integrierter Batteriespeicher</span></div>
+      <div class="stat rv" style="--d:.16s"><b>2×<span data-count="80">0</span><em>kW</em></b><span class="lbl">DC-Ladepunkte pro System</span></div>
+      <div class="stat rv" style="--d:.24s"><b><span data-count="100">0</span><em>%</em></b><span class="lbl">Full-Service aus einer Hand</span></div>
     </div>
   </div>
 </header>
